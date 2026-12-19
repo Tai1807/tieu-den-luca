@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiêu Đen Loại 1 | Tiêu Đen Luca</title>
+  <meta name="description" content="Tiêu đen loại 1 tuyển chọn từ đại lý gia đình, đóng gói túi giấy zip kính sang trọng dùng cho gia đình và làm quà biếu. Giao nhanh TP.HCM &amp; toàn quốc." />
+
+  <!-- Open Graph (hiện đẹp khi gửi link qua Zalo / Facebook) -->
+  <meta property="og:title" content="Tiêu Đen Loại 1 | Tiêu Đen Luca" />
+  <meta property="og:description" content="Túi giấy zip kính 0.3kg (120k) & 0.5kg (200k) - Hạt chắc, cay nồng tự nhiên, chuẩn quà biếu tinh tế." />
+  <meta property="og:type" content="website" />
+
+  <!-- Font chữ tiếng Việt đẹp, sang trọng -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <span class="logo-dot"></span>
+        TIÊU ĐEN LUCA
+      </a>
+      <nav class="nav" id="navMenu">
+        <a href="#cau-chuyen">Giới thiệu</a>
+        <a href="#san-pham">Sản phẩm</a>
+        <a href="#cam-ket">Cam kết</a>
+        <a href="#dat-hang">Đặt hàng</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="orders-trigger" id="openOrdersBtn">
+          Đơn đã đặt (<span id="placedOrdersCount">0</span>)
+        </button>
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Mở menu"
+          aria-expanded="false"
+          aria-controls="navMenu"
+        >☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="section-tag">Tiêu đen loại 1 • Giao hàng toàn quốc</span>
+        <h1>Tiêu Đen Loại 1<br />Thơm Nồng Nguyên Bản</h1>
+        <p class="hero-desc">
+          Tuyển chọn từ nguồn tiêu lâu năm của gia đình. Hạt chắc, đều, cay nồng tự nhiên — đóng túi giấy zip kính giữ trọn hương thơm cho gian bếp và những dịp biếu tặng.
+        </p>
+        <div class="hero-actions">
+          <a href="#san-pham" class="btn btn-primary">Xem Bảng Giá</a>
+          <a href="#dat-hang" class="btn btn-outline">Đặt Hàng Ngay</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>100%</strong><span>Tiêu loại 1 nguyên chất</span></div>
+          <div><strong>400k/kg</strong><span>Giá niêm yết tận gốc</span></div>
+          <div><strong>Giao Nhanh</strong><span>TP.HCM &amp; Toàn quốc</span></div>
+        </div>
+      </div>
+
+      <div class="hero-image-card">
+        <img
+          src="images/tieu-den-hero.jpg"
+          alt="Tiêu đen loại 1 hạt chắc thơm nồng trong muỗng gỗ"
+          class="hero-img"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Giới thiệu thương hiệu -->
+  <section id="cau-chuyen" class="section section-alt">
+    <div class="container narrow text-center">
+      <span class="section-tag">Nguồn gốc</span>
+      <h2>Tiêu Sạch Từ Gốc, Đóng Gói Tỉ Mỉ</h2>
+      <p class="lead">
+        Thay vì bán đại trà, Luca chỉ chọn đúng những mẻ tiêu đen loại 1 hạt già, chắc mẩy và phơi đủ nắng — <strong>100% nguyên chất, không pha trộn</strong>.
+      </p>
+      <p>
+        Mỗi túi đều được sàng lọc lại thủ công, đặt gói hút ẩm thực phẩm và ép kín miệng trên đường zip để giữ nguyên tinh dầu cay thơm đến tay người dùng.
+      </p>
+    </div>
+  </section>
+
+  <!-- Sản phẩm & Bảng giá -->
+  <section id="san-pham" class="section">
+    <div class="container">
+      <div class="text-center section-head">
+        <span class="section-tag">Sản phẩm</span>
+        <h2>Các Quy Cách Đóng Gói</h2>
+        <p>Túi giấy kraft zip có cửa sổ kính nhìn rõ từng hạt tiêu bên trong.</p>
+      </div>
+
+      <div class="product-grid">
+        <!-- Sản phẩm 1 -->
+        <article class="product-card">
+          <img src="images/tieu-03kg.jpg" alt="Túi Zip Kính Tiêu Đen 0.3 kg" class="product-img" />
+          <div class="product-body">
+            <h3>Túi Zip Kính 0.3 kg</h3>
+            <p class="product-desc">Gọn nhẹ, vừa vặn cho gian bếp gia đình hoặc mua dùng thử.</p>
+            <div class="product-price">120.000đ</div>
+            <button type="button" class="btn btn-outline full-width pick-product-btn" data-product-id="tieu-03kg">
+              + Thêm vào đơn
+            </button>
+          </div>
+        </article>
+
+        <!-- Sản phẩm 2 (Nổi bật) -->
+        <article class="product-card featured">
+          <span class="popular-tag">Bán Chạy Nhất</span>
+          <img src="images/tieu-05kg.jpg" alt="Túi Zip Kính Tiêu Đen 0.5 kg" class="product-img" />
+          <div class="product-body">
+            <h3>Túi Zip Kính 0.5 kg</h3>
+            <p class="product-desc">Quy cách tiêu chuẩn để dùng lâu dài hoặc làm quà biếu lịch sự.</p>
+            <div class="product-price">200.000đ</div>
+            <button type="button" class="btn btn-primary full-width pick-product-btn" data-product-id="tieu-05kg">
+              + Thêm vào đơn
+            </button>
+          </div>
+        </article>
+
+        <!-- Sản phẩm 3 -->
+        <article class="product-card">
+          <img src="images/set-qua-vip.jpg" alt="Set Quà Biếu VIP 1 kg" class="product-img" />
+          <div class="product-body">
+            <h3>Set Quà Biếu VIP (1 kg)</h3>
+            <p class="product-desc">Gồm 2 túi 0.5kg kèm túi giấy xách sang trọng và thiệp chúc.</p>
+            <div class="product-price">400.000đ</div>
+            <button type="button" class="btn btn-outline full-width pick-product-btn" data-product-id="set-qua-vip">
+              + Thêm vào đơn
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cam kết chất lượng -->
+  <section id="cam-ket" class="section section-alt">
+    <div class="container">
+      <div class="text-center section-head">
+        <span class="section-tag">Cam kết</span>
+        <h2>4 Tiêu Chuẩn Tại Luca</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon" aria-hidden="true">✦</div>
+          <h3>Hạt Chắc, Cay Nồng</h3>
+          <p>Tuyển chọn 100% tiêu loại 1, loại bỏ hạt lép, bụi và tạp chất.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon" aria-hidden="true">✓</div>
+          <h3>Bao Bì Kín Khí</h3>
+          <p>Túi giấy kraft zip kính có gói hút ẩm thực phẩm và ép nhiệt miệng túi.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon" aria-hidden="true">➤</div>
+          <h3>Giao Hàng Toàn Quốc</h3>
+          <p>Giao nhanh trong ngày tại TP.HCM, ship COD toàn quốc, kiểm tra trước khi nhận.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon" aria-hidden="true">★</div>
+          <h3>Nhận Gói Quà Riêng</h3>
+          <p>Hỗ trợ gói quà theo yêu cầu và có giá tốt cho đơn biếu tặng số lượng nhiều.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Đặt hàng trực tiếp -->
+  <section id="dat-hang" class="section">
+    <div class="container narrow">
+      <div class="order-box">
+        <div class="text-center">
+          <span class="section-tag">Đặt hàng</span>
+          <h2>Đặt Tiêu Giao Tận Nơi</h2>
+          <p>Giao nhanh trong ngày tại TP.HCM — Ship COD toàn quốc.</p>
+        </div>
+
+        <form id="orderForm" class="order-form">
+          <!-- Bảng chọn số lượng từng loại sản phẩm -->
+          <div class="product-picker">
+            <div class="picker-row" data-id="tieu-03kg" data-price="120000">
+              <div class="picker-info">
+                <strong>Túi Zip Kính 0.3 kg</strong>
+                <span>120.000đ / túi</span>
+              </div>
+              <div class="qty-controls">
+                <button type="button" class="qty-btn" data-delta="-1" aria-label="Giảm túi 0.3kg">-</button>
+                <span class="qty-value" id="qty-tieu-03kg">0</span>
+                <button type="button" class="qty-btn" data-delta="1" aria-label="Tăng túi 0.3kg">+</button>
+              </div>
+            </div>
+
+            <div class="picker-row" data-id="tieu-05kg" data-price="200000">
+              <div class="picker-info">
+                <strong>Túi Zip Kính 0.5 kg</strong>
+                <span>200.000đ / túi</span>
+              </div>
+              <div class="qty-controls">
+                <button type="button" class="qty-btn" data-delta="-1" aria-label="Giảm túi 0.5kg">-</button>
+                <span class="qty-value" id="qty-tieu-05kg">0</span>
+                <button type="button" class="qty-btn" data-delta="1" aria-label="Tăng túi 0.5kg">+</button>
+              </div>
+            </div>
+
+            <div class="picker-row" data-id="set-qua-vip" data-price="400000">
+              <div class="picker-info">
+                <strong>Set Quà Biếu VIP <span class="nowrap">(1 kg)</span></strong>
+                <span>400.000đ / set</span>
+              </div>
+              <div class="qty-controls">
+                <button type="button" class="qty-btn" data-delta="-1" aria-label="Giảm set quà VIP">-</button>
+                <span class="qty-value" id="qty-set-qua-vip">0</span>
+                <button type="button" class="qty-btn" data-delta="1" aria-label="Tăng set quà VIP">+</button>
+              </div>
+            </div>
+
+            <div class="picker-total">
+              <span>Tổng thanh toán:</span>
+              <strong id="orderTotalAmount">0đ</strong>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="customerName">Họ tên người nhận <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="customerName" placeholder="Ví dụ: Anh Minh" required />
+          </div>
+          <div class="form-group">
+            <label for="customerPhone">Số điện thoại <span class="req" aria-hidden="true">*</span></label>
+            <input type="tel" id="customerPhone" placeholder="Ví dụ: 0901 234 567" required />
+          </div>
+          <div class="form-group">
+            <label for="customerAddress">Địa chỉ nhận hàng <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="customerAddress" placeholder="Ví dụ: 123 Lê Lợi, Q.1, TP.HCM" required />
+          </div>
+          <div class="form-group">
+            <label for="orderNote">Ghi chú thêm (tùy chọn)</label>
+            <input type="text" id="orderNote" placeholder="Ví dụ: Giao sau 18h, gói thêm thiệp" />
+          </div>
+
+          <button type="submit" class="btn btn-primary full-width" id="orderSubmitBtn">
+            Đặt Hàng Ngay
+          </button>
+          <p id="formMessage" class="form-message"></p>
+        </form>
+
+        <!-- Trạng thái đặt đơn thành công -->
+        <div id="orderSuccessBox" class="order-success-box hidden">
+          <div class="success-icon">✓</div>
+          <h3>Đặt đơn thành công!</h3>
+          <p class="success-status-badge" id="successStatusText">Đặt đơn thành công — Chờ xác nhận</p>
+          <div class="success-details" id="successDetails"></div>
+          <div class="success-actions">
+            <button type="button" class="btn btn-primary" id="viewOrdersAfterSubmitBtn">Xem Đơn Đã Đặt</button>
+            <button type="button" class="btn btn-outline" id="newOrderBtn">Đặt Thêm Đơn Khác</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container text-center">
+      <p><strong>TIÊU ĐEN LUCA</strong> — Đặc sản tiêu loại 1 & Quà biếu tinh tế</p>
+      <p>Điểm xuất hàng: TP. Thủ Đức, TP.HCM — Giao hàng toàn quốc</p>
+      <p class="copyright">© 2026 Tiêu Đen Luca. Mọi quyền được bảo lưu.</p>
+    </div>
+  </footer>
+
+  <!-- Nút Zalo nổi góc màn hình -->
+  <a href="https://zalo.me/0339879515" target="_blank" rel="noopener" class="floating-zalo">
+    Chat Zalo
+  </a>
+
+  <!-- Toast thông báo -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Modal Đơn hàng đã đặt -->
+  <div id="ordersModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="ordersModalTitle">
+    <div class="modal-backdrop" id="ordersBackdrop"></div>
+    <div class="modal-card modal-card-wide">
+      <button type="button" class="icon-close modal-close" id="closeOrdersBtn" aria-label="Đóng">✕</button>
+      <h3 id="ordersModalTitle" class="auth-title">Đơn Hàng Bạn Đã Đặt</h3>
+      <div id="ordersList" class="orders-list"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
