@@ -22,7 +22,7 @@ router.get("/products", (_req, res) => {
 });
 
 // POST /api/v1/orders -> Đặt 1 hoặc nhiều loại sản phẩm cùng lúc (VD: 2 túi 0.3kg + 2 túi 0.5kg)
-router.post("/orders", (req, res) => {
+router.post("/orders", async (req, res) => {
   const customerName = String(req.body?.customerName || "").trim();
   const customerPhone = String(req.body?.customerPhone || "").trim();
   const customerAddress = String(req.body?.customerAddress || "").trim();
@@ -111,18 +111,45 @@ router.post("/orders", (req, res) => {
     });
   }
 
+  const createdAt = new Date().toISOString();
+  const statusLabel = "Đặt đơn thành công — Chờ xác nhận";
+
+  // Gửi đơn sang Google Sheets nếu đã cấu hình GOOGLE_SHEETS_WEBHOOK_URL
+  const sheetsWebhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
+  if (sheetsWebhookUrl) {
+    try {
+      await fetch(sheetsWebhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          orderCode,
+          createdAt,
+          customerName,
+          customerPhone,
+          customerAddress,
+          itemsText: itemsToOrder.map((i) => `${i.productName} x${i.quantity}`).join(", "),
+          totalAmount,
+          note,
+          status: statusLabel
+        })
+      });
+    } catch (err) {
+      console.error("Lỗi gửi đơn sang Google Sheets:", err.message);
+    }
+  }
+
   return res.status(201).json({
     orderId,
     orderCode,
     status: "PENDING",
-    statusLabel: "Đặt đơn thành công — Chờ xác nhận",
+    statusLabel,
     customerName,
     customerPhone,
     customerAddress,
     note,
     totalAmount,
     items: itemsToOrder,
-    createdAt: new Date().toISOString()
+    createdAt
   });
 });
 
