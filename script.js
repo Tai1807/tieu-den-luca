@@ -2,7 +2,7 @@ const API_BASE =
   window.location.port === "5500" || window.location.protocol === "file:"
     ? "http://localhost:3000/api/v1"
     : "/api/v1";
-const PLACED_ORDERS_KEY = "luca_placed_order_codes";
+const PLACED_ORDERS_KEY = "luca_placed_orders";
 
 const quantities = {
   "tieu-03kg": 0,
@@ -113,30 +113,42 @@ document.querySelectorAll(".pick-product-btn").forEach((btn) => {
 });
 
 // ===== Lưu & Hiển thị đơn hàng khách đã đặt =====
-function getSavedOrderCodes() {
+function getSavedOrders() {
   try {
-    return JSON.parse(localStorage.getItem(PLACED_ORDERS_KEY) || "[]");
+    const raw = JSON.parse(localStorage.getItem(PLACED_ORDERS_KEY) || "[]");
+    return Array.isArray(raw) ? raw.filter((o) => o && typeof o === "object" && o.orderCode) : [];
   } catch {
     return [];
   }
 }
 
-function saveOrderCode(code) {
-  const codes = getSavedOrderCodes().filter((c) => c !== code);
-  codes.unshift(code);
-  localStorage.setItem(PLACED_ORDERS_KEY, JSON.stringify(codes.slice(0, 20)));
+function savePlacedOrder(order) {
+  const orders = getSavedOrders().filter((o) => o.orderCode !== order.orderCode);
+  orders.unshift({
+    orderCode: order.orderCode,
+    statusLabel: order.statusLabel || "Đặt đơn thành công — Chờ xác nhận",
+    customerName: order.customerName,
+    customerPhone: order.customerPhone,
+    customerAddress: order.customerAddress,
+    note: order.note || "",
+    totalAmount: order.totalAmount,
+    items: order.items || [],
+    createdAt: order.createdAt || new Date().toISOString()
+  });
+  localStorage.setItem(PLACED_ORDERS_KEY, JSON.stringify(orders.slice(0, 20)));
   updatePlacedOrdersBadge();
 }
 
 function updatePlacedOrdersBadge() {
   const badge = document.getElementById("placedOrdersCount");
-  if (badge) badge.textContent = String(getSavedOrderCodes().length);
+  if (badge) badge.textContent = String(getSavedOrders().length);
 }
 
 // ===== Submit Đặt Hàng =====
 const orderForm = document.getElementById("orderForm");
 const orderSuccessBox = document.getElementById("orderSuccessBox");
 const formMessage = document.getElementById("formMessage");
+const orderSubmitBtn = document.getElementById("orderSubmitBtn");
 
 if (orderForm) {
   orderForm.addEventListener("submit", async (e) => {
@@ -157,6 +169,11 @@ if (orderForm) {
     const customerAddress = document.getElementById("customerAddress").value.trim();
     const note = document.getElementById("orderNote").value.trim();
 
+    if (orderSubmitBtn) {
+      orderSubmitBtn.disabled = true;
+      orderSubmitBtn.textContent = "Đang gửi đơn...";
+    }
+
     try {
       const order = await apiFetch("/orders", {
         method: "POST",
@@ -169,7 +186,7 @@ if (orderForm) {
         })
       });
 
-      saveOrderCode(order.orderCode);
+      savePlacedOrder(order);
 
       const itemsListHtml = order.items
         .map((i) => `${i.productName} × ${i.quantity} (${formatVnd(i.unitPrice * i.quantity)})`)
@@ -189,6 +206,11 @@ if (orderForm) {
       orderSuccessBox.classList.remove("hidden");
     } catch (err) {
       formMessage.textContent = err.message;
+    } finally {
+      if (orderSubmitBtn) {
+        orderSubmitBtn.disabled = false;
+        orderSubmitBtn.textContent = "Đặt Hàng Ngay";
+      }
     }
   });
 
@@ -209,38 +231,39 @@ const ordersModal = document.getElementById("ordersModal");
 async function openOrdersModal() {
   ordersModal.classList.remove("hidden");
   const listEl = document.getElementById("ordersList");
-  const codes = getSavedOrderCodes();
+  const localOrders = getSavedOrders();
 
-  if (codes.length === 0) {
+  if (localOrders.length === 0) {
     listEl.innerHTML = `<p style="color:var(--text-muted)">Bạn chưa đặt đơn hàng nào trên trình duyệt này.</p>`;
     return;
   }
 
-  listEl.innerHTML = "<p>Đang tải thông tin đơn hàng...</p>";
+  let displayOrders = localOrders;
   try {
+    const codes = localOrders.map((o) => o.orderCode);
     const data = await apiFetch(`/orders/lookup?codes=${encodeURIComponent(codes.join(","))}`);
-    if (!data.orders || data.orders.length === 0) {
-      listEl.innerHTML = `<p style="color:var(--text-muted)">Không tìm thấy đơn hàng nào.</p>`;
-      return;
+    if (Array.isArray(data.orders) && data.orders.length > 0) {
+      const serverMap = new Map(data.orders.map((o) => [o.orderCode, o]));
+      displayOrders = localOrders.map((o) => serverMap.get(o.orderCode) || o);
     }
-
-    listEl.innerHTML = data.orders
-      .map(
-        (o) => `
-        <div class="order-history-card">
-          <div class="order-history-top">
-            <strong>${o.orderCode}</strong>
-            <span class="success-status-badge" style="margin:0">${o.statusLabel}</span>
-          </div>
-          <p>${o.items.map((i) => `${i.productName} × ${i.quantity}`).join(" • ")}</p>
-          <p><strong>Tổng tiền:</strong> ${formatVnd(o.totalAmount)}</p>
-          <p><strong>Giao tới:</strong> ${o.customerName} (${o.customerPhone}) — ${o.customerAddress}</p>
-        </div>`
-      )
-      .join("");
-  } catch (err) {
-    listEl.innerHTML = `<p style="color:var(--primary)">${err.message}</p>`;
+  } catch {
+    // Giữ nguyên dữ liệu đơn đã lưu trên trình duyệt nếu server tạm reset /tmp
   }
+
+  listEl.innerHTML = displayOrders
+    .map(
+      (o) => `
+      <div class="order-history-card">
+        <div class="order-history-top">
+          <strong>${o.orderCode}</strong>
+          <span class="success-status-badge" style="margin:0">${o.statusLabel}</span>
+        </div>
+        <p>${(o.items || []).map((i) => `${i.productName} × ${i.quantity}`).join(" • ")}</p>
+        <p><strong>Tổng tiền:</strong> ${formatVnd(o.totalAmount)}</p>
+        <p><strong>Giao tới:</strong> ${o.customerName} (${o.customerPhone}) — ${o.customerAddress}</p>
+      </div>`
+    )
+    .join("");
 }
 
 document.getElementById("openOrdersBtn").addEventListener("click", openOrdersModal);
