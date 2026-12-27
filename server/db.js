@@ -105,7 +105,7 @@ upsertProduct.run(
   "tieu-03kg",
   "Túi Zip Kính 0.3 kg",
   "Gọn nhẹ, vừa vặn cho gian bếp gia đình hoặc làm quà dùng thử tinh tế.",
-  120000,
+  105000,
   "images/tieu-03kg.jpg",
   null
 );
@@ -113,7 +113,7 @@ upsertProduct.run(
   "tieu-05kg",
   "Túi Zip Kính 0.5 kg",
   "Lựa chọn tiêu chuẩn để sử dụng lâu dài hoặc làm quà biếu lịch sự.",
-  200000,
+  175000,
   "images/tieu-05kg.jpg",
   "Bán Chạy Nhất"
 );

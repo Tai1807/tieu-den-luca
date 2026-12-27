@@ -11,8 +11,8 @@ const quantities = {
 };
 
 const prices = {
-  "tieu-03kg": 120000,
-  "tieu-05kg": 200000,
+  "tieu-03kg": 105000,
+  "tieu-05kg": 175000,
   "set-qua-vip": 350000
 };
 
