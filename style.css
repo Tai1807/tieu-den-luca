@@ -98,9 +98,9 @@ h1, h2, h3 {
 }
 
 .logo-img {
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
   object-fit: cover;
   display: block;
 }
