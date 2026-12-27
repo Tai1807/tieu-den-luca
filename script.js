@@ -56,46 +56,61 @@ async function apiFetch(path, options = {}) {
   return data;
 }
 
-// ===== Hero Auto Slider (3s, 1 chiều từ trái sang phải theo vòng tròn) =====
+// ===== Hero Auto Slider (3s, 1 chiều từ trái sang phải mượt mà) =====
+const heroSlider = document.getElementById("heroSlider");
 const heroSlides = document.getElementById("heroSlides");
 const heroDots = document.querySelectorAll(".hero-dot");
-if (heroSlides && heroDots.length > 1) {
+if (heroSlider && heroSlides && heroDots.length > 1) {
   // Track: [0: Clone Coffee, 1: Pepper, 2: Coffee]
   let trackIndex = 1;
+  let isTransitioning = false;
   heroSlides.style.transition = "none";
-  heroSlides.style.transform = `translateX(-${trackIndex * 100}%)`;
+  heroSlides.style.transform = `translate3d(-${trackIndex * 100}%, 0, 0)`;
 
   const syncDots = (logicalIdx) => {
     heroDots.forEach((dot, i) => dot.classList.toggle("active", i === logicalIdx));
   };
 
   const slideLeftToRight = (targetTrackIndex) => {
+    if (isTransitioning) return;
+    isTransitioning = true;
     trackIndex = targetTrackIndex;
-    heroSlides.style.transition = "transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)";
-    heroSlides.style.transform = `translateX(-${trackIndex * 100}%)`;
+    heroSlides.style.transition = "transform 0.85s cubic-bezier(0.25, 0.8, 0.25, 1)";
+    heroSlides.style.transform = `translate3d(-${trackIndex * 100}%, 0, 0)`;
     const logicalIdx = trackIndex === 1 ? 0 : 1;
     syncDots(logicalIdx);
   };
 
-  heroSlides.addEventListener("transitionend", () => {
+  heroSlides.addEventListener("transitionend", (e) => {
+    if (e.propertyName !== "transform") return;
     if (trackIndex === 0) {
-      // Đã trượt sang bản sao Coffee ở đầu -> nhảy ngầm về Coffee thật ở cuối để tiếp tục trượt trái->phải
       heroSlides.style.transition = "none";
       trackIndex = 2;
-      heroSlides.style.transform = `translateX(-${trackIndex * 100}%)`;
+      heroSlides.style.transform = `translate3d(-${trackIndex * 100}%, 0, 0)`;
+      void heroSlides.offsetWidth;
     }
+    isTransitioning = false;
   });
 
   const nextOneWay = () => {
+    if (document.hidden) return;
     slideLeftToRight(trackIndex - 1);
   };
 
   let sliderTimer = setInterval(nextOneWay, 3000);
 
+  heroSlider.addEventListener("mouseenter", () => clearInterval(sliderTimer));
+  heroSlider.addEventListener("mouseleave", () => {
+    clearInterval(sliderTimer);
+    sliderTimer = setInterval(nextOneWay, 3000);
+  });
+
   heroDots.forEach((dot) => {
     dot.addEventListener("click", () => {
       const logicalTarget = Number.parseInt(dot.getAttribute("data-slide"), 10) || 0;
-      slideLeftToRight(logicalTarget === 0 ? 1 : 0);
+      const targetTrack = logicalTarget === 0 ? 1 : 0;
+      if (targetTrack === trackIndex || (logicalTarget === 1 && trackIndex === 2)) return;
+      slideLeftToRight(targetTrack);
       clearInterval(sliderTimer);
       sliderTimer = setInterval(nextOneWay, 3000);
     });
