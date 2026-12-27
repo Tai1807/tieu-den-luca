@@ -56,6 +56,31 @@ async function apiFetch(path, options = {}) {
   return data;
 }
 
+// ===== Hero Auto Slider (3s) =====
+const heroSlides = document.getElementById("heroSlides");
+const heroDots = document.querySelectorAll(".hero-dot");
+if (heroSlides && heroDots.length > 1) {
+  let currentSlide = 0;
+  const totalSlides = heroDots.length;
+
+  const goToSlide = (idx) => {
+    currentSlide = (idx + totalSlides) % totalSlides;
+    heroSlides.style.transform = `translateX(-${currentSlide * 100}%)`;
+    heroDots.forEach((dot, i) => dot.classList.toggle("active", i === currentSlide));
+  };
+
+  let sliderTimer = setInterval(() => goToSlide(currentSlide + 1), 3000);
+
+  heroDots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const target = Number.parseInt(dot.getAttribute("data-slide"), 10) || 0;
+      goToSlide(target);
+      clearInterval(sliderTimer);
+      sliderTimer = setInterval(() => goToSlide(currentSlide + 1), 3000);
+    });
+  });
+}
+
 // ===== Mobile Menu =====
 const menuToggle = document.getElementById("menuToggle");
 const navMenu = document.getElementById("navMenu");
