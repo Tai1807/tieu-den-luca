@@ -125,3 +125,19 @@ upsertProduct.run(
   "images/set-qua-vip.jpg",
   null
 );
+upsertProduct.run(
+  "cafe-rang-hat",
+  "Cà Phê Rang Nguyên Hạt (0.5 kg)",
+  "Hạt cà phê rang mộc nguyên chất, giữ trọn hương thơm nồng nàn cho pha máy hoặc tự xay tại nhà.",
+  150000,
+  "images/cafe-rang-hat.jpg",
+  null
+);
+upsertProduct.run(
+  "cafe-rang-xay",
+  "Cà Phê Rang Xay (0.5 kg)",
+  "Thành phẩm sau khi rang và xay mịn vừa chuẩn, tiện lợi pha phin truyền thống hoặc pha máy.",
+  150000,
+  "images/cafe-rang-xay.jpg",
+  null
+);

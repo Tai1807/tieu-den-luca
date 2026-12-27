@@ -300,6 +300,18 @@ h1, h2, h3 {
   gap: 24px;
 }
 
+.product-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.category-heading {
+  font-size: 1.35rem;
+  margin-bottom: 20px;
+  color: var(--text);
+}
+
 .product-card {
   position: relative;
   background: var(--surface);

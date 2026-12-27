@@ -7,13 +7,17 @@ const PLACED_ORDERS_KEY = "luca_placed_orders";
 const quantities = {
   "tieu-03kg": 0,
   "tieu-05kg": 0,
-  "set-qua-vip": 0
+  "set-qua-vip": 0,
+  "cafe-rang-hat": 0,
+  "cafe-rang-xay": 0
 };
 
 const prices = {
   "tieu-03kg": 105000,
   "tieu-05kg": 175000,
-  "set-qua-vip": 350000
+  "set-qua-vip": 350000,
+  "cafe-rang-hat": 150000,
+  "cafe-rang-xay": 150000
 };
 
 function formatVnd(amount) {
@@ -216,9 +220,9 @@ if (orderForm) {
 
   document.getElementById("newOrderBtn").addEventListener("click", () => {
     orderForm.reset();
-    quantities["tieu-03kg"] = 0;
-    quantities["tieu-05kg"] = 0;
-    quantities["set-qua-vip"] = 0;
+    Object.keys(quantities).forEach((id) => {
+      quantities[id] = 0;
+    });
     updatePickerUI();
     orderSuccessBox.classList.add("hidden");
     orderForm.classList.remove("hidden");
