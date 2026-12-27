@@ -253,31 +253,19 @@ h1, h2, h3 {
 
 .hero-image-card {
   position: relative;
-  padding: 0 14px 14px 0;
-}
-
-.hero-image-card::before {
-  content: "";
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  right: 0;
-  bottom: 0;
-  border-radius: calc(var(--radius) + 2px);
-  background: linear-gradient(135deg, var(--primary) 0%, #7f1d1d 100%);
-  opacity: 0.92;
-  z-index: 0;
+  padding: 10px;
+  background: #ffffff;
+  border: 1.5px solid #c9b393;
+  border-radius: calc(var(--radius) + 6px);
+  box-shadow: 0 22px 48px rgba(28, 25, 23, 0.16);
 }
 
 .hero-slider {
   position: relative;
-  z-index: 1;
   width: 100%;
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: var(--radius);
-  border: 3px solid #ffffff;
-  box-shadow: 0 20px 44px rgba(28, 25, 23, 0.18);
 }
 
 .hero-slides {
