@@ -121,7 +121,7 @@ upsertProduct.run(
   "set-qua-vip",
   "Set Quà Biếu VIP (1 kg)",
   "Gồm 2 túi 0.5kg kèm túi giấy xách sang trọng và thiệp chúc ý nghĩa.",
-  400000,
+  350000,
   "images/set-qua-vip.jpg",
   null
 );

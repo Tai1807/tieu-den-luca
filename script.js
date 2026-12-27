@@ -13,7 +13,7 @@ const quantities = {
 const prices = {
   "tieu-03kg": 120000,
   "tieu-05kg": 200000,
-  "set-qua-vip": 400000
+  "set-qua-vip": 350000
 };
 
 function formatVnd(amount) {
