@@ -119,8 +119,8 @@ upsertProduct.run(
 );
 upsertProduct.run(
   "set-qua-vip",
-  "Set Quà Biếu VIP (1 kg)",
-  "Gồm 2 túi 0.5kg kèm túi giấy xách sang trọng và thiệp chúc ý nghĩa.",
+  "Combo Tiêu Đen (1 kg)",
+  "Gồm 2 túi zip kính 0.5 kg tiện lợi dùng lâu dài hoặc làm quà biếu.",
   350000,
   "images/set-qua-vip.jpg",
   null
