@@ -15,7 +15,7 @@ const quantities = {
 const prices = {
   "tieu-03kg": 105000,
   "tieu-05kg": 175000,
-  "set-qua-vip": 350000,
+  "set-qua-vip": 300000,
   "cafe-rang-hat": 150000,
   "cafe-rang-xay": 150000
 };
