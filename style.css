@@ -82,15 +82,15 @@ h1, h2, h3 {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  height: 70px;
+  height: 74px;
 }
 
 .logo {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 1.06rem;
   color: var(--text);
   text-decoration: none;
   letter-spacing: 0.5px;
@@ -98,9 +98,9 @@ h1, h2, h3 {
 }
 
 .logo-img {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
   object-fit: cover;
   display: block;
 }
