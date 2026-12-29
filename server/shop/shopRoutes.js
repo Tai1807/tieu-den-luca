@@ -113,6 +113,13 @@ router.post("/orders", async (req, res) => {
 
   const createdAt = new Date().toISOString();
   const statusLabel = "Đặt đơn thành công — Chờ xác nhận";
+  const totalQuantity = itemsToOrder.reduce((sum, i) => sum + i.quantity, 0);
+  const itemsDetailText = itemsToOrder
+    .map(
+      (i) =>
+        `• ${i.productName} — SL: ${i.quantity} (${(i.unitPrice * i.quantity).toLocaleString("vi-VN")}đ)`
+    )
+    .join("\n");
 
   // Gửi đơn sang Google Sheets nếu đã cấu hình GOOGLE_SHEETS_WEBHOOK_URL
   const sheetsWebhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
@@ -127,10 +134,11 @@ router.post("/orders", async (req, res) => {
           customerName,
           customerPhone,
           customerAddress,
-          itemsText: itemsToOrder.map((i) => `${i.productName} x${i.quantity}`).join(", "),
+          itemsText: itemsDetailText,
+          totalQuantity,
           totalAmount,
           note,
-          status: statusLabel
+          status: "Đơn mới nhận"
         })
       });
     } catch (err) {
