@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản Lý Đơn Hàng | Luca Select Admin</title>
+  <link rel="icon" type="image/jpeg" href="/images/app-icon.jpg?v=3" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/app-icon.jpg?v=3" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="/" class="logo">
+        <img src="/images/app-icon.jpg?v=3" alt="Logo Luca Select" class="logo-img" />
+        LUCA SELECT ADMIN
+      </a>
+      <div class="header-actions">
+        <a href="/" class="btn btn-sm btn-outline">Về Trang Bán</a>
+        <button type="button" class="btn btn-sm btn-ghost hidden" id="adminLogoutBtn">Thoát</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-shell">
+    <div class="container">
+      <!-- Khung đăng nhập Admin nếu chưa đăng nhập -->
+      <section id="adminLoginBox" class="narrow" style="margin: 24px auto;">
+        <div class="order-box">
+          <h2>Đăng Nhập Quản Trị</h2>
+          <p style="color:var(--text-muted);margin-top:6px;">Chỉ tài khoản Admin mới xem và cập nhật được đơn hàng.</p>
+          <div id="adminAlert" class="auth-alert hidden" style="margin-top:12px;"></div>
+          <form id="adminLoginForm" class="order-form">
+            <div class="form-group">
+              <label for="adminIdentifier">Tài khoản / Email Admin</label>
+              <input type="text" id="adminIdentifier" required />
+            </div>
+            <div class="form-group">
+              <label for="adminPassword">Mật khẩu</label>
+              <div class="password-wrap">
+                <input type="password" id="adminPassword" required />
+                <button type="button" class="eye-toggle" data-target="adminPassword" aria-label="Hiện hoặc ẩn mật khẩu">👁</button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary full-width">Đăng Nhập Quản Trị</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Bảng điều khiển đơn hàng Admin -->
+      <section id="adminDashboard" class="hidden">
+        <div class="admin-stats">
+          <div class="admin-stat-card">
+            <span>Tổng số đơn hàng</span>
+            <strong id="statTotalOrders">0</strong>
+          </div>
+          <div class="admin-stat-card">
+            <span>Doanh thu (trừ đơn trả lại)</span>
+            <strong id="statTotalRevenue">0đ</strong>
+          </div>
+        </div>
+
+        <div class="admin-filters" id="adminFilters">
+          <button type="button" class="filter-pill active" data-status="">Tất cả</button>
+          <button type="button" class="filter-pill" data-status="Đơn mới nhận">Đơn mới nhận</button>
+          <button type="button" class="filter-pill" data-status="Đang chuẩn bị / Đóng gói">Đang chuẩn bị / Đóng gói</button>
+          <button type="button" class="filter-pill" data-status="Đang vận chuyển">Đang vận chuyển</button>
+          <button type="button" class="filter-pill" data-status="Giao thành công">Giao thành công</button>
+          <button type="button" class="filter-pill" data-status="Từ chối / Trả lại">Từ chối / Trả lại</button>
+        </div>
+
+        <div id="adminOrdersGrid" class="admin-orders-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="admin.js"></script>
+</body>
+</html>

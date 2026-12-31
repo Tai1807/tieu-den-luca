@@ -1,5 +1,5 @@
 import jwt from "jsonwebtoken";
-import { db } from "../db.js";
+import { supabase } from "../supabase.js";
 
 export function getJwtSecret() {
   return process.env.JWT_SECRET || "tieu-den-luca-dev-secret-change-in-production-2026";
@@ -17,23 +17,21 @@ export function signAuthToken(user) {
   );
 }
 
-function loadActiveUserFromToken(token) {
+async function loadActiveUserFromToken(token) {
   const payload = jwt.verify(token, getJwtSecret());
-  const user = db
-    .prepare(
-      `SELECT id, username, email, phone, full_name, role, status, deleted_at
-       FROM users
-       WHERE id = ?`
-    )
-    .get(payload.userId);
+  const { data: user, error } = await supabase
+    .from("users")
+    .select("id, username, email, phone, full_name, role, status, deleted_at")
+    .eq("id", payload.userId)
+    .maybeSingle();
 
-  if (!user || user.deleted_at !== null || user.status !== "active") {
+  if (error || !user || user.deleted_at !== null || user.status !== "active") {
     return null;
   }
   return user;
 }
 
-export function requireAuth(req, res, next) {
+export async function requireAuth(req, res, next) {
   const header = req.headers.authorization || "";
   if (!header.startsWith("Bearer ")) {
     return res.status(401).json({
@@ -45,7 +43,7 @@ export function requireAuth(req, res, next) {
 
   const token = header.slice(7).trim();
   try {
-    const user = loadActiveUserFromToken(token);
+    const user = await loadActiveUserFromToken(token);
     if (!user) {
       return res.status(401).json({
         status: 401,
@@ -64,17 +62,28 @@ export function requireAuth(req, res, next) {
   }
 }
 
-export function optionalAuth(req, _res, next) {
+export async function optionalAuth(req, _res, next) {
   const header = req.headers.authorization || "";
   if (header.startsWith("Bearer ")) {
     const token = header.slice(7).trim();
     try {
-      req.user = loadActiveUserFromToken(token);
+      req.user = await loadActiveUserFromToken(token);
     } catch {
       req.user = null;
     }
   } else {
     req.user = null;
+  }
+  return next();
+}
+
+export function requireAdmin(req, res, next) {
+  if (!req.user || req.user.role !== "ADMIN") {
+    return res.status(403).json({
+      status: 403,
+      error: "Forbidden",
+      message: "Bạn không có quyền truy cập trang quản trị."
+    });
   }
   return next();
 }

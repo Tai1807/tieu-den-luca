@@ -43,6 +43,14 @@
         <button type="button" class="orders-trigger" id="openOrdersBtn">
           Đơn đã đặt (<span id="placedOrdersCount">0</span>)
         </button>
+        <div id="authGuestActions" class="auth-actions">
+          <button type="button" class="btn btn-sm btn-outline" id="openLoginBtn">Đăng nhập</button>
+        </div>
+        <div id="authUserActions" class="auth-actions hidden">
+          <span class="user-greeting" id="userGreeting">Chào</span>
+          <a href="/admin" id="adminLinkBtn" class="btn btn-sm btn-primary hidden">Quản trị</a>
+          <button type="button" class="btn btn-sm btn-ghost" id="logoutBtn">Thoát</button>
+        </div>
         <button
           class="menu-toggle"
           id="menuToggle"
@@ -373,6 +381,111 @@
       <button type="button" class="icon-close modal-close" id="closeOrdersBtn" aria-label="Đóng">✕</button>
       <h3 id="ordersModalTitle" class="auth-title">Đơn Hàng Bạn Đã Đặt</h3>
       <div id="ordersList" class="orders-list"></div>
+    </div>
+  </div>
+
+  <!-- Modal Đăng nhập / Đăng ký OTP / Quên mật khẩu (Tùy chọn) -->
+  <div id="authModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-backdrop" id="authBackdrop"></div>
+    <div class="modal-card">
+      <button type="button" class="icon-close modal-close" id="closeAuthBtn" aria-label="Đóng">✕</button>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-tab="login">Đăng nhập</button>
+        <button type="button" class="auth-tab" data-tab="register">Đăng ký</button>
+      </div>
+
+      <h3 id="authModalTitle" class="auth-title">Đăng Nhập Thành Viên</h3>
+      <div id="authAlert" class="auth-alert hidden"></div>
+
+      <!-- Form Đăng nhập -->
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label for="loginIdentifier">Tên đăng nhập / Email / Số điện thoại</label>
+          <input type="text" id="loginIdentifier" placeholder="Nhập tài khoản hoặc email" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Mật khẩu</label>
+          <div class="password-wrap">
+            <input type="password" id="loginPassword" placeholder="Nhập mật khẩu" required />
+            <button type="button" class="eye-toggle" data-target="loginPassword" aria-label="Hiện hoặc ẩn mật khẩu">👁</button>
+          </div>
+        </div>
+        <div class="auth-links-row">
+          <button type="button" class="text-link" id="goForgotBtn">Quên mật khẩu?</button>
+        </div>
+        <button type="submit" class="btn btn-primary full-width">Đăng Nhập</button>
+      </form>
+
+      <!-- Form Đăng ký -->
+      <form id="registerForm" class="auth-form hidden">
+        <div class="form-group">
+          <label for="regFullName">Họ và tên</label>
+          <input type="text" id="regFullName" placeholder="Ví dụ: Nguyễn Văn A" required />
+        </div>
+        <div class="form-group">
+          <label for="regUsername">Tên đăng nhập</label>
+          <input type="text" id="regUsername" placeholder="Chữ thường, số (vd: nguyenvana)" required />
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email nhận mã OTP</label>
+          <input type="email" id="regEmail" placeholder="name@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="regPhone">Số điện thoại</label>
+          <input type="tel" id="regPhone" placeholder="0901 234 567" required />
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Mật khẩu (8–50 ký tự, gồm chữ + số, không khoảng trắng)</label>
+          <div class="password-wrap">
+            <input type="password" id="regPassword" placeholder="Ví dụ: Luca2026" required />
+            <button type="button" class="eye-toggle" data-target="regPassword" aria-label="Hiện hoặc ẩn mật khẩu">👁</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary full-width">Đăng Ký &amp; Nhận OTP</button>
+      </form>
+
+      <!-- Bước xác thực OTP -->
+      <form id="verifyOtpForm" class="auth-form hidden">
+        <p class="otp-hint">Nhập mã OTP 6 chữ số đã gửi tới <strong id="otpTargetEmail"></strong></p>
+        <div id="debugOtpBanner" class="debug-otp-banner hidden"></div>
+        <div class="form-group">
+          <label for="otpCodeInput">Mã OTP (6 chữ số)</label>
+          <input type="text" id="otpCodeInput" inputmode="numeric" maxlength="6" placeholder="123456" required />
+        </div>
+        <button type="submit" class="btn btn-primary full-width">Xác Thực &amp; Kích Hoạt</button>
+        <div class="auth-links-row">
+          <button type="button" class="text-link" id="resendRegisterOtpBtn">Gửi lại mã OTP</button>
+          <button type="button" class="text-link" id="cancelPendingRegBtn">Đổi email khác</button>
+        </div>
+      </form>
+
+      <!-- Form Quên mật khẩu -->
+      <form id="forgotForm" class="auth-form hidden">
+        <div class="form-group">
+          <label for="forgotEmail">Email đã đăng ký</label>
+          <div class="inline-row">
+            <input type="email" id="forgotEmail" placeholder="name@example.com" required />
+            <button type="button" class="btn btn-sm btn-outline" id="sendForgotOtpBtn">Gửi OTP</button>
+          </div>
+        </div>
+        <div id="forgotDebugOtpBanner" class="debug-otp-banner hidden"></div>
+        <div class="form-group">
+          <label for="forgotOtpCode">Mã OTP (6 chữ số)</label>
+          <input type="text" id="forgotOtpCode" inputmode="numeric" maxlength="6" placeholder="123456" required />
+        </div>
+        <div class="form-group">
+          <label for="forgotNewPassword">Mật khẩu mới (8–50 ký tự, gồm chữ + số)</label>
+          <div class="password-wrap">
+            <input type="password" id="forgotNewPassword" placeholder="Nhập mật khẩu mới" required />
+            <button type="button" class="eye-toggle" data-target="forgotNewPassword" aria-label="Hiện hoặc ẩn mật khẩu">👁</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary full-width">Đặt Lại Mật Khẩu</button>
+        <div class="auth-links-row">
+          <button type="button" class="text-link" id="backToLoginBtn">Quay lại đăng nhập</button>
+        </div>
+      </form>
     </div>
   </div>
 

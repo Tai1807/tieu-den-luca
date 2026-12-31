@@ -1,7 +1,7 @@
 import express from "express";
 import bcrypt from "bcryptjs";
 import rateLimit from "express-rate-limit";
-import { db } from "../db.js";
+import { supabase } from "../supabase.js";
 import { validatePasswordPolicy } from "./passwordPolicy.js";
 import { loginAttemptService } from "./loginAttemptService.js";
 import { issueOtp, verifyOtp, OtpPurpose } from "./otpService.js";
@@ -58,45 +58,67 @@ router.post("/register", async (req, res) => {
       return sendError(res, 400, "Bad Request", pwCheck.message);
     }
 
-    const existingUsername = db
-      .prepare(`SELECT id, status, deleted_at FROM users WHERE username = ?`)
-      .get(username);
+    const { data: existingUsername } = await supabase
+      .from("users")
+      .select("id, status, deleted_at")
+      .eq("username", username)
+      .maybeSingle();
+
     if (existingUsername && existingUsername.status === "active" && !existingUsername.deleted_at) {
       return sendError(res, 409, "Conflict", "Tên đăng nhập đã được sử dụng.");
     }
 
-    const existingEmail = db
-      .prepare(`SELECT id, status, deleted_at FROM users WHERE email = ?`)
-      .get(email);
+    const { data: existingEmail } = await supabase
+      .from("users")
+      .select("id, status, deleted_at")
+      .eq("email", email)
+      .maybeSingle();
+
     if (existingEmail && existingEmail.status === "active" && !existingEmail.deleted_at) {
       return sendError(res, 409, "Conflict", "Email này đã được đăng ký.");
     }
 
     const passwordHash = await bcrypt.hash(password, 10);
-
-    // If pending/inactive account exists for this email or username, update it cleanly
     const pendingUser = existingEmail || existingUsername;
+
     if (pendingUser && pendingUser.status === "inactive" && !pendingUser.deleted_at) {
-      // Ensure no conflict with another active user
       if (existingUsername && existingEmail && existingUsername.id !== existingEmail.id) {
-        return sendError(res, 409, "Conflict", "Tên đăng nhập hoặc email đang chờ kích hoạt ở tài khoản khác.");
+        return sendError(
+          res,
+          409,
+          "Conflict",
+          "Tên đăng nhập hoặc email đang chờ kích hoạt ở tài khoản khác."
+        );
       }
-      db.prepare(
-        `UPDATE users
-         SET username = ?, email = ?, phone = ?, full_name = ?, password_hash = ?, updated_at = datetime('now')
-         WHERE id = ?`
-      ).run(username, email, phone, fullName, passwordHash, pendingUser.id);
+      const { error: updErr } = await supabase
+        .from("users")
+        .update({
+          username,
+          email,
+          phone,
+          full_name: fullName,
+          password_hash: passwordHash,
+          updated_at: new Date().toISOString()
+        })
+        .eq("id", pendingUser.id);
+      if (updErr) throw new Error(updErr.message);
     } else {
-      db.prepare(
-        `INSERT INTO users (username, email, phone, full_name, password_hash, role, status)
-         VALUES (?, ?, ?, ?, ?, 'MEMBER', 'inactive')`
-      ).run(username, email, phone, fullName, passwordHash);
+      const { error: insErr } = await supabase.from("users").insert({
+        username,
+        email,
+        phone,
+        full_name: fullName,
+        password_hash: passwordHash,
+        role: "MEMBER",
+        status: "inactive"
+      });
+      if (insErr) throw new Error(insErr.message);
     }
 
     const otpInfo = await issueOtp(email, OtpPurpose.REGISTER);
 
     return res.status(201).json({
-      message: "Đăng ký thành công. Vui lòng nhập mã OTP 6 số vừa gửi tới email để kích hoạt tài khoản.",
+      message: "Đăng ký thành công. Vui lòng nhập mã OTP 6 số để kích hoạt tài khoản.",
       username,
       email,
       status: "inactive",
@@ -115,9 +137,11 @@ router.post("/send-otp", async (req, res) => {
       return sendError(res, 400, "Bad Request", "Vui lòng cung cấp email cần gửi OTP.");
     }
 
-    const user = db
-      .prepare(`SELECT id, status, deleted_at FROM users WHERE email = ?`)
-      .get(target);
+    const { data: user } = await supabase
+      .from("users")
+      .select("id, status, deleted_at")
+      .eq("email", target)
+      .maybeSingle();
 
     if (!user || user.deleted_at !== null) {
       return sendError(res, 404, "Not Found", "Không tìm thấy tài khoản với email này.");
@@ -146,18 +170,23 @@ router.post("/verify-otp", async (req, res) => {
       return sendError(res, 400, "Bad Request", "Vui lòng nhập đầy đủ email và mã OTP.");
     }
 
-    const user = db
-      .prepare(`SELECT id, status, deleted_at FROM users WHERE email = ?`)
-      .get(target);
+    const { data: user } = await supabase
+      .from("users")
+      .select("id, status, deleted_at")
+      .eq("email", target)
+      .maybeSingle();
 
     if (!user || user.deleted_at !== null) {
       return sendError(res, 404, "Not Found", "Không tìm thấy tài khoản.");
     }
 
     const verified = await verifyOtp(target, OtpPurpose.REGISTER, code);
-    db.prepare(`UPDATE users SET status = 'active', updated_at = datetime('now') WHERE id = ?`).run(
-      user.id
-    );
+    const { error: actErr } = await supabase
+      .from("users")
+      .update({ status: "active", updated_at: new Date().toISOString() })
+      .eq("id", user.id);
+
+    if (actErr) throw new Error(actErr.message);
 
     return res.json({
       target: verified.target,
@@ -191,14 +220,12 @@ router.post("/login", async (req, res) => {
     }
 
     const norm = identifier.toLowerCase();
-    const user = db
-      .prepare(
-        `SELECT id, username, email, phone, full_name, password_hash, role, status, deleted_at
-         FROM users
-         WHERE (lower(username) = ? OR lower(email) = ? OR phone = ?)
-         LIMIT 1`
-      )
-      .get(norm, norm, identifier);
+    const { data: user } = await supabase
+      .from("users")
+      .select("id, username, email, phone, full_name, password_hash, role, status, deleted_at")
+      .or(`username.eq.${norm},email.eq.${norm},phone.eq.${identifier}`)
+      .limit(1)
+      .maybeSingle();
 
     if (!user || user.deleted_at !== null) {
       loginAttemptService.recordFailure(identifier);
@@ -272,9 +299,11 @@ router.post("/password/send-otp", async (req, res) => {
       return sendError(res, 400, "Bad Request", "Vui lòng nhập email.");
     }
 
-    const user = db
-      .prepare(`SELECT id, status, deleted_at FROM users WHERE email = ?`)
-      .get(email);
+    const { data: user } = await supabase
+      .from("users")
+      .select("id, status, deleted_at")
+      .eq("email", email)
+      .maybeSingle();
 
     if (!user || user.deleted_at !== null || user.status !== "active") {
       return sendError(res, 404, "Not Found", "Không tìm thấy tài khoản đang hoạt động với email này.");
@@ -302,9 +331,12 @@ router.post("/password/reset", async (req, res) => {
       return sendError(res, 400, "Bad Request", pwCheck.message);
     }
 
-    const user = db
-      .prepare(`SELECT id, username, email, phone, status, deleted_at FROM users WHERE email = ?`)
-      .get(email);
+    const { data: user } = await supabase
+      .from("users")
+      .select("id, username, email, phone, status, deleted_at")
+      .eq("email", email)
+      .maybeSingle();
+
     if (!user || user.deleted_at !== null || user.status !== "active") {
       return sendError(res, 404, "Not Found", "Không tìm thấy tài khoản hợp lệ.");
     }
@@ -312,9 +344,12 @@ router.post("/password/reset", async (req, res) => {
     await verifyOtp(email, OtpPurpose.PASSWORD_RESET, code);
 
     const passwordHash = await bcrypt.hash(newPassword, 10);
-    db.prepare(
-      `UPDATE users SET password_hash = ?, updated_at = datetime('now') WHERE id = ?`
-    ).run(passwordHash, user.id);
+    const { error: updErr } = await supabase
+      .from("users")
+      .update({ password_hash: passwordHash, updated_at: new Date().toISOString() })
+      .eq("id", user.id);
+
+    if (updErr) throw new Error(updErr.message);
 
     loginAttemptService.reset(user.email);
     loginAttemptService.reset(user.username);
