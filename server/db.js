@@ -103,16 +103,16 @@ const upsertProduct = db.prepare(`
 
 upsertProduct.run(
   "tieu-03kg",
-  "Túi Zip Kính 0.3 kg",
-  "Gọn nhẹ, vừa vặn cho gian bếp gia đình hoặc làm quà dùng thử tinh tế.",
+  "Tiêu Đen Loại 1 (0.3 kg)",
+  "Gọn nhẹ, vừa vặn cho gian bếp gia đình hoặc mua dùng thử.",
   105000,
   "images/tieu-03kg.jpg",
   null
 );
 upsertProduct.run(
   "tieu-05kg",
-  "Túi Zip Kính 0.5 kg",
-  "Lựa chọn tiêu chuẩn để sử dụng lâu dài hoặc làm quà biếu lịch sự.",
+  "Tiêu Đen Loại 1 (0.5 kg)",
+  "Quy cách tiêu chuẩn để dùng lâu dài hoặc làm quà biếu lịch sự.",
   175000,
   "images/tieu-05kg.jpg",
   "Bán Chạy Nhất"
@@ -120,7 +120,7 @@ upsertProduct.run(
 upsertProduct.run(
   "set-qua-vip",
   "Combo Tiêu Đen (1 kg)",
-  "Gồm 2 túi zip kính 0.5 kg tiện lợi dùng lâu dài hoặc làm quà biếu.",
+  "Gồm 2 túi 0.5 kg tiện lợi dùng lâu dài hoặc làm quà biếu.",
   300000,
   "images/set-qua-vip.jpg",
   null
