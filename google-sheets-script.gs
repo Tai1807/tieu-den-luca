@@ -19,7 +19,7 @@ function setupSheetDesign() {
     "Tên khách hàng",
     "Số điện thoại",
     "Địa chỉ giao",
-    "Chi tiết sản phẩm & Số lượng",
+    "Chi tiết sản phẩm",
     "Tổng SL",
     "Tổng tiền (VNĐ)",
     "Ghi chú",
